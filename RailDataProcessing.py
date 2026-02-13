@@ -1,24 +1,25 @@
 import pandas as pd
 import numpy as np
 
-# Load the three trail files
+# Loading the three trail files
 trail1 = pd.read_csv('Trail1_extracted_features_acceleration_m1ai1-1.csv')
 trail2 = pd.read_csv('Trail2_extracted_features_acceleration_m1ai1.csv')
 trail3 = pd.read_csv('Trail3_extracted_features_acceleration_m2ai0.csv')
 
-# Combine into one dataset
+# Combining into one dataset
 df = pd.concat([trail1, trail2, trail3], ignore_index=True)
 print(f"Combined dataset shape: {df.shape}")
 print(f"Columns: {list(df.columns)}")
 
 # Remove columns 
 columns_to_remove = ['start_time', 'axle', 'cluster', 'tsne_1', 'tsne_2']
+
 # Only drop columns that exist (cluster, tsne_1, tsne_2 only exist in Trail3)
 df = df.drop(columns=[col for col in columns_to_remove if col in df.columns])
 print(f"Shape after removing columns: {df.shape}")
 print(f"Remaining columns: {list(df.columns)}")
 
-# Replace 'normal' with 0, everything else with 1
+# Replacing 'normal' with 0, everything else with 1
 df['event'] = df['event'].apply(lambda x: 0 if x == 'normal' else 1)
 print(f"\nEvent distribution:")
 print(df['event'].value_counts())
